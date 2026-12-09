@@ -1,0 +1,15 @@
+*
+!package.json
+!package-lock.json
+!index.html
+!server.mjs
+!server/
+!server/**
+!src/
+!src/**
+!public/
+!public/**
+!deploy/
+!deploy/Caddyfile
+!deploy/studio-basic.caddy
+!deploy/studio-editframe.caddy

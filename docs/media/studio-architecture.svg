@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="770" viewBox="0 0 1440 770" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Music Video Studio architecture</title>
+  <desc id="diagram-desc">Generated scores and text-to-video clips enter the studio media store alongside imported media. Dana and Lee exchange project edits over POST and server-sent events. They edit footage in a filmstrip timeline with scene boundaries and source trims. The editing room saves the timeline and coordinates temporary playback controls during Watch Together. The assistant proposes edits for an editor to approve. A saved revision becomes an Editframe composition for preview and browser export, or goes through a persistent job queue to Editframe Cloud for rendering and MP4 delivery.</desc>
+  <defs>
+    <linearGradient id="canvas" x2="1" y2="1">
+      <stop stop-color="#171727"/>
+      <stop offset="1" stop-color="#0D111C"/>
+    </linearGradient>
+    <marker id="p" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.25 6 4 1 6.75" fill="none" stroke="#AD9CDE" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="g" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.25 6 4 1 6.75" fill="none" stroke="#7DDCCB" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#F6F1FD}
+      .h1{font-size:49px;font-weight:725;letter-spacing:-1.8px}
+      .subtitle{font-size:20px;fill:#C4BDD3}
+      .section{font-size:13px;font-weight:700;letter-spacing:2px;fill:#C9B8F4}
+      .label{font-size:23px;font-weight:650;letter-spacing:-.35px}
+      .body{font-size:16px;fill:#C1BBD0}
+      .small{font-size:14px;fill:#D0C5E2}
+      .violet{fill:#C9B8F4}.teal{fill:#8DE0D3}.arrow{fill:none;stroke:#AD9CDE;stroke-width:2;marker-end:url(#p)}
+      .cloud-arrow{fill:none;stroke:#7DDCCB;stroke-width:2;marker-end:url(#g)}
+      .card{fill:#1E2030;stroke:#464054}.central{fill:#251E3B;stroke:#78669D}
+      .cloud{fill:#172B34;stroke:#477E80}
+    </style>
+  </defs>
+  <rect width="1440" height="770" rx="24" fill="url(#canvas)"/>
+  <text class="h1" x="64" y="87">Music Video Studio</text>
+  <text class="subtitle" x="66" y="123">From generated footage to a shared cut, synchronized review, and video export</text>
+  <path d="M64 154H1376" stroke="#3A344C"/>
+  <text class="section" x="64" y="193">MEDIA &amp; ASSISTANT</text>
+  <text class="section" x="450" y="193">EDITING &amp; REVIEW</text>
+  <text class="section teal" x="947" y="193">VIDEO OUTPUT</text>
+
+  <rect class="card" x="64" y="216" width="300" height="100" rx="14"/>
+  <text class="label" x="86" y="253">Generate or import</text>
+  <text class="body" x="86" y="279">Scores and text-to-video clips</text>
+  <text class="body" x="86" y="301">Imported audio, images and video</text>
+
+  <rect class="card" x="64" y="353" width="300" height="93" rx="14"/>
+  <text class="label" x="86" y="391">Studio media store</text>
+  <text class="body" x="86" y="419">Assets referenced by ID</text>
+  <path class="arrow" d="M214 316V351"/>
+
+  <rect class="card" x="64" y="493" width="300" height="104" rx="14"/>
+  <text class="label" x="86" y="531">Edit with chat</text>
+  <text class="body" x="86" y="559">Structured edits for an editor</text>
+  <text class="body" x="86" y="581">to review and apply</text>
+  <path class="arrow" d="M364 544H393Q407 544 407 530V471Q407 452 429 452H448" stroke-dasharray="4 5"/>
+
+  <rect class="card" x="450" y="216" width="185" height="68" rx="14"/>
+  <circle class="violet" cx="477" cy="250" r="5"/>
+  <text class="label" x="493" y="257">Dana</text>
+  <rect class="card" x="651" y="216" width="185" height="68" rx="14"/>
+  <circle class="teal" cx="678" cy="250" r="5"/>
+  <text class="label" x="694" y="257">Lee</text>
+  <path d="M542 290V342" stroke="#AD9CDE" stroke-width="2" marker-start="url(#p)" marker-end="url(#p)"/>
+  <path d="M744 290V342" stroke="#AD9CDE" stroke-width="2" marker-start="url(#p)" marker-end="url(#p)"/>
+  <text class="small" x="563" y="322">POST · event stream</text>
+
+  <rect class="central" x="450" y="353" width="386" height="130" rx="16"/>
+  <text class="label" x="472" y="386">Editing room</text>
+  <text class="body" x="472" y="416">Filmstrip timeline · cuts, source trims, titles</text>
+  <text class="body" x="472" y="442">Watch Together · live playback controls</text>
+  <text class="small" x="472" y="466">Host sends play, pause and seek to the room</text>
+  <path class="arrow" d="M364 400H448"/>
+  <path class="arrow" d="M643 484V514"/>
+
+  <rect class="central" x="450" y="516" width="386" height="99" rx="16"/>
+  <text class="label" x="472" y="555">Editframe composition</text>
+  <text class="body" x="472" y="584">Built from the selected project revision</text>
+
+  <rect class="card" x="947" y="216" width="429" height="104" rx="14"/>
+  <text class="label" x="969" y="254">Browser preview and render</text>
+  <text class="body" x="969" y="282">Live preview · local H.264/AAC export</text>
+  <path class="arrow" d="M836 543H874Q888 543 888 526V284Q888 268 905 268H945"/>
+
+  <rect class="cloud" x="947" y="353" width="429" height="109" rx="14"/>
+  <text class="label" x="969" y="391">Persistent render queue</text>
+  <text class="body" x="969" y="419">Stores each rendition; stages media via Files API</text>
+  <text class="body" x="969" y="441">Resumes jobs after server restart</text>
+  <path class="cloud-arrow" d="M836 578H901Q916 578 916 562V423Q916 408 930 408H945"/>
+
+  <rect class="cloud" x="947" y="496" width="429" height="112" rx="14"/>
+  <text class="label" x="969" y="534">Editframe Cloud</text>
+  <text class="body" x="969" y="562">Hosted render ID and status</text>
+  <text class="body" x="969" y="585">Portrait, square and landscape MP4s</text>
+  <path class="cloud-arrow" d="M1162 462V494"/>
+
+  <path d="M64 660H1376" stroke="#3A344C"/>
+  <path d="M66 706H92" stroke="#AD9CDE" stroke-width="2"/>
+  <text class="small" x="104" y="711">Editor and browser workflow</text>
+  <path d="M332 706H358" stroke="#7DDCCB" stroke-width="2"/>
+  <text class="small" x="370" y="711">Hosted rendering with an Editframe API key</text>
+</svg>

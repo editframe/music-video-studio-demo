@@ -1,0 +1,14 @@
+respond /auth/editframe/verify 404
+
+@studioApi path /api /api/* /auth/editframe /auth/editframe/* /guest /guest/*
+reverse_proxy @studioApi studio-api:8080 {
+	header_up -Authorization
+	header_up -X-Forwarded-Uri
+	header_up -X-Forwarded-User
+	flush_interval -1
+}
+
+forward_auth studio-api:8080 {
+	uri /auth/editframe/verify
+	header_up -Authorization
+}
